@@ -1,78 +1,352 @@
-# Classification du cancer du sein par ANN et méthode de Taguchi
+# 🧬 Breast Cancer Classification using ANN and Taguchi Method
 
-Projet académique de machine learning consacré à la classification des tumeurs du jeu **Wisconsin Diagnostic Breast Cancer (WDBC)** en deux catégories : bénigne (*B*) ou maligne (*M*). Le travail compare un réseau de neurones artificiels de référence à des modèles optimisés par recherche aléatoire et par plans d'expériences Taguchi.
+![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-orange?logo=tensorflow)
+![Scikit--Learn](https://img.shields.io/badge/Scikit--Learn-ML-F7931E?logo=scikitlearn)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange?logo=jupyter)
+![Status](https://img.shields.io/badge/Project-Academic-success)
 
-> **Important :** ce projet est réalisé à des fins pédagogiques. Il ne constitue pas un outil de diagnostic médical.
+## 📌 Project Overview
 
-## Aperçu du pipeline
+This academic Machine Learning project focuses on the classification of breast tumors using the **Wisconsin Diagnostic Breast Cancer (WDBC)** dataset.
 
-![Schéma du pipeline de machine learning](Pipeline%20ML.PNG)
+The main objective is to develop and evaluate an Artificial Neural Network (ANN) capable of classifying breast tumors into two categories:
 
-## Objectifs
+- **Benign (B):** Non-cancerous tumor.
+- **Malignant (M):** Cancerous tumor.
 
-- Explorer et vérifier le jeu de données WDBC.
-- Construire un classifieur ANN reproductible avec prétraitement adapté.
-- Comparer une configuration de référence (*Baseline*), une recherche aléatoire d'hyperparamètres (*Tuning*) et l'approche Taguchi.
-- Évaluer les modèles avec des métriques adaptées à la classification binaire et à la détection des cas malins.
-- Documenter les limites des comparaisons statistiques et éviter les fuites entre entraînement, validation et test.
+The project investigates the impact of hyperparameter optimization by comparing three approaches:
 
-## Données
+1. **Baseline ANN:** A reference Artificial Neural Network.
+2. **Random Search:** Randomized hyperparameter optimization.
+3. **Taguchi Method:** Experimental design approach for systematic hyperparameter optimization.
 
-Le projet utilise le jeu WDBC du **UCI Machine Learning Repository** : 569 observations, 30 caractéristiques numériques calculées à partir d'images de noyaux cellulaires, un identifiant et une cible diagnostique. Le jeu contient 357 cas bénins et 212 cas malins.
+> ⚠️ **Disclaimer:** This project is intended for educational and research purposes only. It is not a medical diagnostic tool and must not be used for clinical decision-making.
 
-Le notebook vérifie la structure, les étiquettes, les dimensions et la provenance des données. Il ne remplace pas silencieusement une source indisponible par une autre : si le téléchargement officiel échoue, l'exécution demande une source locale explicite.
+---
 
-## Méthodologie de travail : ARES, inspirée de CRISP-DM
+## 🏗️ Machine Learning Pipeline
 
-**ARES** est le nom donné ici à un cadre de travail pédagogique propre à ce projet ; ce n'est pas une norme ML publiée. Il reprend les bonnes pratiques du cycle **CRISP-DM** et les adapte à une classification supervisée :
+The project follows a structured Machine Learning workflow inspired by CRISP-DM and adapted through the ARES framework.
 
-| Étape ARES | Application dans le projet |
+![Machine Learning Pipeline](Pipeline%20ML.PNG)
+
+### Main Workflow
+
+1. Data collection and verification.
+2. Exploratory Data Analysis (EDA).
+3. Data preprocessing and feature standardization.
+4. Stratified train/validation/test splitting.
+5. ANN model development.
+6. Hyperparameter optimization.
+7. Model evaluation and comparison.
+8. Statistical robustness analysis.
+
+---
+
+## 🎯 Project Objectives
+
+- Explore and understand the WDBC dataset.
+- Perform data quality checks and exploratory analysis.
+- Build a reproducible Artificial Neural Network.
+- Apply appropriate preprocessing techniques.
+- Compare baseline, Random Search, and Taguchi optimization.
+- Evaluate models using classification metrics.
+- Analyze model robustness and experimental variability.
+- Reduce false negatives in malignant tumor classification.
+
+---
+
+## 📊 Dataset Description
+
+The project uses the **Wisconsin Diagnostic Breast Cancer (WDBC)** dataset from the UCI Machine Learning Repository.
+
+| Attribute | Description |
 |---|---|
-| **A — Analyse** | Comprendre l'objectif, vérifier la provenance et la qualité du WDBC, explorer les distributions, les classes et les corrélations. |
-| **R — Répartition raisonnée** | Séparer les données de façon stratifiée en train/validation/test (70/15/15), fixer les graines et isoler le test jusqu'à l'évaluation finale. |
-| **E — Entraînement reproductible** | Ajuster la standardisation sur le train seulement, construire l'ANN, appliquer l'arrêt précoce et comparer la Baseline, la recherche aléatoire et les plans Taguchi. |
-| **S — Sélection et évaluation** | Choisir les réglages sur la validation, comparer la stabilité par validation croisée répétée, puis mesurer une seule fois les performances finales sur le test indépendant. Examiner aussi le seuil, la calibration et l'importance des variables. |
+| Total observations | 569 |
+| Numerical features | 30 |
+| Benign cases | 357 |
+| Malignant cases | 212 |
+| Classification type | Binary classification |
+| Target variable | Diagnosis (B / M) |
 
-Ce cadre suit les étapes CRISP-DM (compréhension, données, préparation, modélisation, évaluation et perspectives de déploiement), tout en rendant explicites les contrôles anti-fuite et les limites expérimentales. Les méthodes ML complémentaires mises en œuvre sont la validation croisée stratifiée répétée, la recherche aléatoire d'hyperparamètres et la conception d'expériences Taguchi (L9 descriptif, L27 complémentaire). ARES sert de fil conducteur au projet, pas de remplacement de ces méthodes reconnues.
+The dataset contains numerical features extracted from digitized images of fine needle aspirates (FNA) of breast masses.
 
-Les métriques comprennent l'accuracy, la précision, le rappel et le F1 de la classe maligne, ainsi que l'aire sous la courbe ROC (ROC-AUC). Les analyses tiennent également compte des faux négatifs, de la variabilité entre graines et des comparaisons appariées. Les résultats publiés dans l'article de référence sont distingués des résultats produits par cette implémentation.
+The features describe characteristics of cell nuclei, including:
 
-### Interprétation et robustesse au-delà de l'accuracy
+- Radius
+- Texture
+- Perimeter
+- Area
+- Smoothness
+- Compactness
+- Concavity
+- Concave points
+- Symmetry
+- Fractal dimension
 
-- Le seuil de décision peut être choisi sur la validation pour viser un rappel de la classe maligne de 95 %, puis comparé au seuil conventionnel de 0,5 sur le test indépendant. Cette cible est pédagogique : elle ne constitue ni une garantie de sensibilité, ni une recommandation clinique.
-- La courbe de calibration et le score de Brier complètent ROC-AUC : ils aident à examiner si les probabilités prédites correspondent aux fréquences observées. Le petit jeu de test rend cette lecture incertaine.
-- L'importance par permutation mesure la baisse de ROC-AUC quand une variable est mélangée. C'est une explication globale descriptive, pas une causalité ou une sélection de variables ; les caractéristiques corrélées peuvent se partager l'importance.
-- Toute amélioration de rappel doit être lue avec la variation de précision, de spécificité et du nombre de faux positifs. Le test n'est jamais utilisé pour choisir le modèle ou le seuil.
+Each characteristic is represented through mean, standard error, and worst-value measurements.
 
-## Fichiers du projet
+---
 
-| Fichier | Description |
+## 🔬 Methodology: ARES Framework
+
+ARES is a pedagogical framework designed for this project, inspired by the established CRISP-DM methodology.
+
+| Phase | Description |
 |---|---|
-| [`Breast_Cancer_ANN_Taguchi_Project_FINAL.ipynb`](Breast_Cancer_ANN_Taguchi_Project_FINAL.ipynb) | Notebook source : démarche, code et analyses. |
-| [`Breast_Cancer_ANN_Taguchi_Project_FINAL_executed.ipynb`](Breast_Cancer_ANN_Taguchi_Project_FINAL_executed.ipynb) | Version exécutée, avec sorties et visualisations enregistrées. |
-| [`Pipeline ML.PNG`](Pipeline%20ML.PNG) | Illustration du pipeline du projet. |
+| **A — Analysis** | Dataset verification, data exploration, distributions, correlations and class analysis. |
+| **R — Reasoned Splitting** | Stratified train/validation/test division (70% / 15% / 15%). |
+| **E — Reproducible Training** | Data standardization, ANN development, early stopping and hyperparameter optimization. |
+| **S — Selection and Evaluation** | Model selection, repeated cross-validation, independent test evaluation and statistical analysis. |
 
-Les rapports PDF et DOCX du projet ne sont pas inclus dans ce dépôt.
+### Data Preprocessing
 
-## Exécution
+- Dataset integrity verification.
+- Diagnosis encoding.
+- Stratified data splitting.
+- Feature standardization using training data only.
+- Prevention of data leakage.
+- Reproducible random seeds.
 
-Ouvrir l'un des notebooks dans Jupyter ou Google Colab et exécuter les cellules dans l'ordre. Pour recalculer les expériences, modifier `RECOMPUTE` dans le notebook selon les indications qui y figurent. L'exécution complète peut prendre environ 10 à 15 minutes sur CPU.
+### Data Splitting
 
-Dépendances principales :
+| Dataset | Percentage |
+|---|---:|
+| Training | 70% |
+| Validation | 15% |
+| Testing | 15% |
 
-- Python
-- TensorFlow / Keras
-- NumPy et pandas
-- scikit-learn
-- Matplotlib et Seaborn
-- SciPy
+The independent test set is reserved for final evaluation and is not used for model selection or hyperparameter tuning.
 
-## Résultats et interprétation
+---
 
-Le notebook exécuté contient les métriques calculées, les matrices de confusion, les courbes ROC et les analyses de stabilité. La Baseline obtient, sur son évaluation du test à la graine 42, une accuracy de **97,67 %** et détecte **31 des 32** cas malins du test. Ce chiffre décrit cette configuration et cette graine ; il ne suffit pas à démontrer qu'un modèle est supérieur aux autres. Le notebook détaille les comparaisons répétées et leurs limites.
+## 🧠 Models and Optimization Strategies
 
-## Référence
+### 1. Baseline ANN
 
-Rahman et al. (2021). *PeerJ Computer Science*, 7:e344. Article de référence étudié dans le projet.
+A reference Artificial Neural Network is implemented using TensorFlow and Keras.
 
-Jeu de données : *Wisconsin Diagnostic Breast Cancer* (WDBC), UCI Machine Learning Repository.
+It serves as the benchmark for evaluating the optimization strategies.
+
+### 2. Random Search
+
+Random Search explores different hyperparameter configurations through randomized sampling.
+
+It aims to identify promising ANN configurations without exhaustively evaluating every possible combination.
+
+### 3. Taguchi Method
+
+The Taguchi method uses Design of Experiments (DOE) principles to investigate the influence of hyperparameters on model performance.
+
+The project explores:
+
+- L9 orthogonal array.
+- L27 complementary experimental design.
+- Hyperparameter combinations.
+- Performance comparison.
+- Experimental variability.
+
+The objective is to evaluate whether structured experimental design can provide competitive ANN configurations.
+
+---
+
+## 📈 Evaluation Metrics
+
+The models are evaluated using several classification metrics:
+
+| Metric | Purpose |
+|---|---|
+| Accuracy | Overall classification correctness. |
+| Precision | Reliability of positive predictions. |
+| Recall | Ability to detect malignant cases. |
+| F1-Score | Balance between precision and recall. |
+| ROC-AUC | Discrimination between the two classes. |
+| Confusion Matrix | Analysis of correct and incorrect predictions. |
+
+### Medical Classification Considerations
+
+In breast cancer classification, detecting malignant cases is particularly important.
+
+Therefore, the project pays special attention to:
+
+- False Negatives (FN).
+- Malignant class recall.
+- Precision/Recall trade-offs.
+- Decision threshold selection.
+- Probability calibration.
+- Brier score.
+- Permutation feature importance.
+
+A target recall of 95% is explored through validation-based threshold selection. This is an experimental objective, not a clinical guarantee.
+
+---
+
+## 📊 Experimental Results
+
+The executed notebook includes:
+
+- Classification reports.
+- Confusion matrices.
+- ROC curves.
+- Model comparison.
+- Cross-validation results.
+- Stability analysis.
+- Calibration analysis.
+- Feature importance analysis.
+
+### Baseline ANN — Reference Result
+
+On the test evaluation using random seed 42, the baseline configuration achieved:
+
+| Metric | Result |
+|---|---:|
+| Accuracy | **97.67%** |
+| Malignant cases detected | **31 / 32** |
+
+These results describe one experimental configuration and one random seed. They do not establish clinical reliability or prove that the baseline is superior to the optimized models.
+
+For complete comparisons, refer to the executed Jupyter notebook.
+
+---
+
+## 🛠️ Technologies and Tools
+
+| Technology | Usage |
+|---|---|
+| Python | Main programming language |
+| TensorFlow / Keras | Artificial Neural Networks |
+| NumPy | Numerical computations |
+| Pandas | Data manipulation |
+| Scikit-learn | Preprocessing and evaluation |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical visualization |
+| SciPy | Statistical analysis |
+| Jupyter Notebook | Development and experimentation |
+
+---
+
+## 📁 Project Structure
+
+```text
+Wisconsin-Breast-Cancer-ML/
+│
+├── Breast_Cancer_ANN_Taguchi_Project_FINAL.ipynb
+│
+├── Breast_Cancer_ANN_Taguchi_Project_FINAL_executed.ipynb
+│
+├── Pipeline ML.PNG
+│
+├── README.md
+│
+└── requirements.txt
+```
+
+*The structure above represents the main project files. Adapt it to the actual repository contents.*
+
+### Main Files
+
+| File | Description |
+|---|---|
+| `Breast_Cancer_ANN_Taguchi_Project_FINAL.ipynb` | Main notebook containing the methodology, source code and experiments. |
+| `Breast_Cancer_ANN_Taguchi_Project_FINAL_executed.ipynb` | Executed notebook containing outputs, results and visualizations. |
+| `Pipeline ML.PNG` | Machine Learning workflow illustration. |
+| `requirements.txt` | Python dependencies. |
+
+---
+
+## ⚙️ Installation and Execution
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/slaheddine281/Wisconsin-Breast-Cancer-ML.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd Wisconsin-Breast-Cancer-ML
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 4. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+If the requirements file is not available, install the main libraries:
+
+```bash
+pip install numpy pandas matplotlib seaborn scikit-learn tensorflow scipy jupyter
+```
+
+### 5. Launch Jupyter Notebook
+
+```bash
+jupyter notebook
+```
+
+Open the main notebook and execute the cells in order.
+
+**Note:** A complete experimental execution may take approximately 10–15 minutes on CPU, depending on the hardware and configuration. Check the notebook instructions before enabling full recomputation.
+
+---
+
+## 🔍 Scientific Considerations and Limitations
+
+This project includes several precautions to improve experimental reliability:
+
+- Independent test-set preservation.
+- Stratified splitting.
+- Training-only preprocessing fitting.
+- Repeated cross-validation.
+- Multiple random seed analysis.
+- Paired experimental comparisons.
+- Separation between published reference results and locally obtained results.
+
+However, the dataset is relatively small and comes from a specific diagnostic context. Consequently, results should not be generalized automatically to other populations or clinical environments.
+
+ARES is a project-specific organizational framework, not a published Machine Learning standard.
+
+---
+
+## 📚 References
+
+**Dataset:**
+
+Wisconsin Diagnostic Breast Cancer (WDBC), UCI Machine Learning Repository.
+
+https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic
+
+**Research Reference:**
+
+Rahman et al. (2021). *PeerJ Computer Science*, 7:e344.
+
+---
+
+## 👨‍💻 Author
+
+**Slaheddine Ayadi**
+
+Machine Learning | Artificial Intelligence | IoT & Embedded Technologies
+
+GitHub: [@slaheddine281](https://github.com/slaheddine281)
+
+---
+
+⭐ If you find this project interesting, feel free to explore the notebooks and experimental results.
+
+*Developed as part of an academic Machine Learning project.*
